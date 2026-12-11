@@ -678,9 +678,9 @@ $('#iPrev').addEventListener('click',async e=>{if(e.target.id!=='iGo'||!P)return
 function backupDocs(){const d={};const put=(c,arr)=>{for(const x of arr){const {id,...v}=x;d[c+'/'+id]=v}};
  put('games',S.games);put('people',S.people);put('swaps',S.swaps);put('extra',S.extra);
  for(const [id,v] of Object.entries(S.assign))d['assign/'+id]=v;d['settings/main']=S.settings;return d}
-$('#bkDown').addEventListener('click',()=>{const b=new Blob([JSON.stringify({savedAt:today(),season:S.settings.season,docs:backupDocs()},null,1)],{type:'application/json'});
+$('#bkDown').addEventListener('click',()=>{if(!S.db){toast('Datenbank nicht verbunden: Bitte zuerst firebase-config.js ausfüllen.');return}const b=new Blob([JSON.stringify({savedAt:today(),season:S.settings.season,docs:backupDocs()},null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='schiri-sicherung-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
-$('#bkUp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||!S.db)return;
+$('#bkUp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!S.db){toast('Datenbank nicht verbunden: Bitte zuerst firebase-config.js mit den Werten aus Firebase ausfüllen.');return}
  try{const j=JSON.parse(await f.text());const ok=['games','people','assign','swaps','extra','settings'];
   const docs=Object.entries(j.docs||{}).filter(([k,v])=>{const p=k.split('/');return p.length===2&&ok.includes(p[0])&&p[1]&&v&&typeof v==='object'});
   if(!docs.length){toast('Keine Daten in der Datei gefunden.');return}
