@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Schiri-Plan</title>
 <link rel="icon" href="logo.png">
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-auth-compat.js"></script>
+<script src="firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -514,7 +514,7 @@ addEventListener('hashchange',route);route();
 /* verwaltung */
 function applyAdmin(){$('#lock').hidden=S.admin;$('#adminPanel').hidden=!S.admin;$('#noRights').hidden=!(S.admin&&S.db&&S.canEdit===false);renderAll()}
 $('#lock').addEventListener('submit',async e=>{e.preventDefault();$('#pwErr').hidden=true;const v=$('#pw').value;
- if(!S.db){toast('Datenbank nicht verbunden: Bitte zuerst firebase-config.js ausfüllen.');return}
+ if(!S.db){toast('Datenbank nicht verbunden: '+(S.dbWhy||'firebase-config.js prüfen.'));return}
  try{await firebase.auth().signInWithEmailAndPassword(String(window.FIREBASE_CONFIG.adminEmail||'').trim(),v);$('#pw').value='';toast('Verwaltung entsperrt.')}
  catch(err){$('#pwErr').hidden=false;if(err?.code&&!/invalid-credential|wrong-password|user-not-found|invalid-email|missing-password|too-many/.test(err.code))toast('Anmeldung nicht möglich ('+err.code+'). Siehe Anleitung, Fehlerhilfe.');else if(/too-many/.test(err?.code||''))toast('Zu viele Versuche. Bitte ein paar Minuten warten.')}});
 $('#pwEye').addEventListener('click',()=>{const i=$('#pw'),show=i.type==='password';i.type=show?'text':'password';$('#pwEye').setAttribute('aria-pressed',String(show));$('#pwEye').setAttribute('aria-label',show?'Passwort verbergen':'Passwort anzeigen');$('#eyeX').toggleAttribute('hidden',!show);i.focus()});
@@ -679,9 +679,9 @@ $('#iPrev').addEventListener('click',async e=>{if(e.target.id!=='iGo'||!P)return
 function backupDocs(){const d={};const put=(c,arr)=>{for(const x of arr){const {id,...v}=x;d[c+'/'+id]=v}};
  put('games',S.games);put('people',S.people);put('swaps',S.swaps);put('extra',S.extra);
  for(const [id,v] of Object.entries(S.assign))d['assign/'+id]=v;d['settings/main']=S.settings;return d}
-$('#bkDown').addEventListener('click',()=>{if(!S.db){toast('Datenbank nicht verbunden: Bitte zuerst firebase-config.js ausfüllen.');return}const b=new Blob([JSON.stringify({savedAt:today(),season:S.settings.season,docs:backupDocs()},null,1)],{type:'application/json'});
+$('#bkDown').addEventListener('click',()=>{if(!S.db){toast('Datenbank nicht verbunden: '+(S.dbWhy||'firebase-config.js prüfen.'));return}const b=new Blob([JSON.stringify({savedAt:today(),season:S.settings.season,docs:backupDocs()},null,1)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='schiri-sicherung-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
-$('#bkUp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!S.db){toast('Datenbank nicht verbunden: Bitte zuerst firebase-config.js mit den Werten aus Firebase ausfüllen.');return}
+$('#bkUp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!S.db){toast('Datenbank nicht verbunden: '+(S.dbWhy||'firebase-config.js prüfen.'));return}
  try{const j=JSON.parse(await f.text());const ok=['games','people','assign','swaps','extra','settings'];
   const docs=Object.entries(j.docs||{}).filter(([k,v])=>{const p=k.split('/');return p.length===2&&ok.includes(p[0])&&p[1]&&v&&typeof v==='object'});
   if(!docs.length){toast('Keine Daten in der Datei gefunden.');return}
@@ -690,7 +690,8 @@ $('#bkUp').addEventListener('change',async e=>{const f=e.target.files[0];e.targe
   toast(docs.length+' Einträge eingespielt.')}catch(err){fail(err)}});
 (()=>{
  const cfg=window.FIREBASE_CONFIG;
- if(!window.firebase||!cfg||!cfg.apiKey||/HIER/.test(cfg.apiKey)){$('#games').innerHTML='<div class="empty"><b>Datenbank nicht verbunden.</b><p>Bitte in firebase-config.js die Werte aus der Firebase-Konsole eintragen.</p></div>';$('#seasonLbl').textContent='Offline';return}
+ const why=!window.firebase?'Die Firebase-Bibliothek konnte nicht geladen werden (Internet, Werbeblocker oder Firewall). Seite neu laden.':!cfg?'firebase-config.js wurde nicht gefunden oder enthält einen Tippfehler (z. B. fehlendes Komma oder Anführungszeichen).':Object.entries(cfg).filter(([k,v])=>/HIER/.test(String(v))).map(([k])=>k).join(', ').replace(/^(.+)$/,'In firebase-config.js steht noch HIER bei: $1.')||(!cfg.apiKey?'In firebase-config.js fehlt apiKey.':'');
+ if(why){S.dbWhy=why;$('#games').innerHTML='<div class="empty"><b>Datenbank nicht verbunden.</b><p>'+esc(why)+'</p></div>';$('#seasonLbl').textContent='Offline';return}
  firebase.initializeApp(cfg);
  const db=firebase.firestore();
  S.db=db;S.canEdit=false;
