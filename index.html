@@ -4,6 +4,7 @@
 <title>Schiri-Plan</title>
 <link rel="icon" href="logo.png">
 <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -192,7 +193,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div class="seg asub" id="asub" role="group" aria-label="Verwaltung"><button data-s="kader" class="on">Kader</button><button data-s="zuw">Zuweisungen</button><button data-s="los">Losverfahren</button><button data-s="tausch">Tausch <span class="n" id="nSwap" hidden></span></button><button data-s="saisons">Import</button><button data-s="einst">Einstellungen</button></div>
    <button type="button" class="ghost" id="logout">Verwaltung sperren</button>
   </div>
-  <p class="err" id="noRights" hidden>Du bist entsperrt, hast für dieses Artifact aber keine Bearbeitungsrechte. Änderungen werden nicht gespeichert.</p>
+  <p class="err" id="noRights" hidden>Angemeldet, aber ohne Schreibrechte: In firestore.rules steht eine andere Admin-E-Mail als in firebase-config.js.</p>
   <div class="sub-v" data-s="kader">
    <form id="pForm" class="card row">
     <label>Neue Person <input id="pName" required maxlength="60" placeholder="Name"></label>
@@ -266,7 +267,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <div id="sForm">
    <form id="fLead" class="card">
     <h3>Benachrichtigung</h3>
-    <p class="note">Wie viele Tage vor einem Spiel ohne Schiri die App oben warnt.</p>
+    <p class="note">Wie viele Tage vor einem Spiel ohne Schiri gewarnt und gemailt wird.</p>
     <div class="row"><label>Tage vorher <input id="sLead" type="number" min="1" max="30" style="width:6em"></label><button class="pri">Speichern</button></div>
    </form>
    <form id="fOpen" class="card">
@@ -274,11 +275,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <p class="note">Ab diesem Zeitpunkt sieht das Team die Spiele der aktuellen Saison und kann sich eintragen. Leer bedeutet: sofort freigegeben.</p>
     <div class="row"><label>Datum und Uhrzeit <input id="sOpen" type="datetime-local"></label><button class="pri">Speichern</button><button type="button" class="ghost" id="sOpenNow">Sofort freigeben</button></div>
    </form>
-   <form id="fResp" class="card" hidden>
+   <form id="fResp" class="card">
     <h3>Verantwortliche</h3>
-    <p class="note">Beide bekommen eine E-Mail bei offenen Spielen und neuen Tauschanfragen. Die Adressen sieht nur, wer die Verwaltung bearbeiten darf.</p>
+    <p class="note">Bis zu drei Verantwortliche bekommen eine E-Mail bei offenen Spielen und neuen Tauschanfragen. Die Adressen sind auf dem Server gesperrt und nur nach dem Entsperren sichtbar.</p>
     <div class="row"><label>Verantwortlich 1 <input id="r1n" placeholder="Name" maxlength="60"></label><label class="wide">E-Mail <input id="r1e" type="email" placeholder="name@beispiel.de" maxlength="120" autocomplete="off"></label></div>
     <div class="row" style="margin-top:10px"><label>Verantwortlich 2 <input id="r2n" placeholder="Name" maxlength="60"></label><label class="wide">E-Mail <input id="r2e" type="email" placeholder="name@beispiel.de" maxlength="120" autocomplete="off"></label></div>
+    <div class="row" style="margin-top:10px"><label>Verantwortlich 3 <input id="r3n" placeholder="Name (optional)" maxlength="60"></label><label class="wide">E-Mail <input id="r3e" type="email" placeholder="name@beispiel.de" maxlength="120" autocomplete="off"></label></div>
     <button class="pri" style="margin-top:16px">Speichern</button>
    </form>
    <div class="card">
@@ -498,7 +500,7 @@ function renderSeasons(){const el=$('#seasons');if(!el||!S.got.games)return;cons
 
 const toLocalInput=d=>d?`${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`:'';
 function renderSettings(){const f=document.activeElement;if($('#sForm').contains(f))return;
- $('#sLead').value=lead();$('#sOpen').value=toLocalInput(openAt());const c=S.contacts||{};for(const k of ['r1','r2']){$('#'+k+'n').value=c[k]?.name||'';$('#'+k+'e').value=c[k]?.email||''}}
+ $('#sLead').value=lead();$('#sOpen').value=toLocalInput(openAt());const c=S.contacts||{};for(const k of ['r1','r2','r3']){$('#'+k+'n').value=c[k]?.name||'';$('#'+k+'e').value=c[k]?.email||''}}
 
 function renderAll(){renderHead();renderMe();renderGames();renderPeople();renderHist();renderSeasons();renderAssign();renderSwaps();renderLos();renderSettings()}
 
@@ -510,14 +512,13 @@ function route(){let v=location.hash.slice(1);if(v==='kader'||v==='saison')v='ve
 addEventListener('hashchange',route);route();
 
 /* verwaltung */
-const PW='8781f4aab6ced3ed831a6f66c48a7d21d52867fc580d4371855efac2b0ebf2db';
-try{S.admin=sessionStorage.getItem('schiri-admin')===PW}catch(e){}
 function applyAdmin(){$('#lock').hidden=S.admin;$('#adminPanel').hidden=!S.admin;$('#noRights').hidden=!(S.admin&&S.db&&S.canEdit===false);renderAll()}
-async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-$('#lock').addEventListener('submit',async e=>{e.preventDefault();const v=$('#pw').value.replace(/\s+/g,'');let ok=false;try{ok=(await sha(v))===PW}catch(err){}
- $('#pwErr').hidden=ok;if(!ok)return;S.admin=true;$('#pw').value='';try{sessionStorage.setItem('schiri-admin',PW)}catch(err){}applyAdmin();toast('Verwaltung entsperrt.')});
+$('#lock').addEventListener('submit',async e=>{e.preventDefault();$('#pwErr').hidden=true;const v=$('#pw').value;
+ if(!S.db){toast('Datenbank nicht verbunden: Bitte zuerst firebase-config.js ausfüllen.');return}
+ try{await firebase.auth().signInWithEmailAndPassword(String(window.FIREBASE_CONFIG.adminEmail||'').trim(),v);$('#pw').value='';toast('Verwaltung entsperrt.')}
+ catch(err){$('#pwErr').hidden=false;if(err?.code&&!/invalid-credential|wrong-password|user-not-found|invalid-email|missing-password|too-many/.test(err.code))toast('Anmeldung nicht möglich ('+err.code+'). Siehe Anleitung, Fehlerhilfe.');else if(/too-many/.test(err?.code||''))toast('Zu viele Versuche. Bitte ein paar Minuten warten.')}});
 $('#pwEye').addEventListener('click',()=>{const i=$('#pw'),show=i.type==='password';i.type=show?'text':'password';$('#pwEye').setAttribute('aria-pressed',String(show));$('#pwEye').setAttribute('aria-label',show?'Passwort verbergen':'Passwort anzeigen');$('#eyeX').toggleAttribute('hidden',!show);i.focus()});
-$('#logout').addEventListener('click',()=>{S.admin=false;try{sessionStorage.removeItem('schiri-admin')}catch(e){}applyAdmin()});
+$('#logout').addEventListener('click',()=>{firebase.auth().signOut()});
 $('#asub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#asub').children)x.classList.toggle('on',x===b);for(const v of document.querySelectorAll('.sub-v'))v.hidden=v.dataset.s!==b.dataset.s});
 $('#seasons').addEventListener('click',async e=>{const b=e.target.closest('button[data-cur]');if(!b)return;try{await S.db.doc('settings/main').set({...S.settings,season:b.dataset.cur});toast('Aktuelle Saison: '+b.dataset.cur)}catch(err){fail(err)}});
 
@@ -578,7 +579,7 @@ $('#fLead').addEventListener('submit',e=>{e.preventDefault();saveSet({leadDays:M
 $('#fOpen').addEventListener('submit',e=>{e.preventDefault();const ov=$('#sOpen').value,o={...(S.settings.openAt||{})};if(ov)o[S.settings.season]=new Date(ov).toISOString();else delete o[S.settings.season];
  saveSet({openAt:o},ov?'Freischaltung gespeichert.':'Saison ist freigegeben.')});
 $('#fResp').addEventListener('submit',async e=>{e.preventDefault();
- const c={r1:{name:$('#r1n').value.trim(),email:$('#r1e').value.trim()},r2:{name:$('#r2n').value.trim(),email:$('#r2e').value.trim()}};
+ const c={r1:{name:$('#r1n').value.trim(),email:$('#r1e').value.trim()},r2:{name:$('#r2n').value.trim(),email:$('#r2e').value.trim()},r3:{name:$('#r3n').value.trim(),email:$('#r3e').value.trim()}};
  try{await S.db.doc('private/contacts').set(c);document.activeElement.blur();toast('Verantwortliche gespeichert.')}catch(err){fail(err)}});
 $('#sOpenNow').addEventListener('click',()=>{$('#sOpen').value='';$('#fOpen').requestSubmit()});
 $('#aForm').addEventListener('submit',async e=>{e.preventDefault();if(!S.settings.season){toast('Bitte zuerst eine aktuelle Saison eintragen.');return}
@@ -692,8 +693,14 @@ $('#bkUp').addEventListener('change',async e=>{const f=e.target.files[0];e.targe
  if(!window.firebase||!cfg||!cfg.apiKey||/HIER/.test(cfg.apiKey)){$('#games').innerHTML='<div class="empty"><b>Datenbank nicht verbunden.</b><p>Bitte in firebase-config.js die Werte aus der Firebase-Konsole eintragen.</p></div>';$('#seasonLbl').textContent='Offline';return}
  firebase.initializeApp(cfg);
  const db=firebase.firestore();
- S.db=db;
- S.canEdit=true;applyAdmin();
+ S.db=db;S.canEdit=false;
+ let unC=null;
+ firebase.auth().onAuthStateChanged(async u=>{
+  if(unC){unC();unC=null}S.contacts={};
+  S.admin=!!u;S.canEdit=false;
+  if(u){try{await db.doc('private/contacts').get();S.canEdit=true;unC=db.doc('private/contacts').onSnapshot(x=>{S.contacts=x.exists?x.data():{};renderSettings()},()=>{})}catch(e){S.canEdit=false}}
+  applyAdmin();
+ });
  route();
  const timer=setTimeout(()=>{if(!S.got.games)$('#games').innerHTML='<div class="empty">Die Daten sind gerade nicht erreichbar. Bitte später noch einmal öffnen.</div>'},10000);
  const coll=(name,fn)=>db.collection(name).onSnapshot(s=>{fn(s);S.got[name]=true;if(name==='games')clearTimeout(timer);renderAll()},e=>{clearTimeout(timer);toast('Verbindung zu den Daten unterbrochen.')});

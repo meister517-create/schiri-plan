@@ -1,18 +1,43 @@
 rules_version = '2';
 // Diese Regeln in der Firebase-Konsole unter Firestore > Regeln einfügen.
-//
-// Die Verwaltung ist mit dem Passwort in der App gesperrt (wie in der Claude-Version).
-// Firebase selbst kennt dieses Passwort nicht: Wer die Projektdaten aus firebase-config.js
-// nimmt und gezielt an der App vorbei schreibt, könnte Daten ändern. Für eine Schiri-Liste
-// im Verein ist das vertretbar; regelmäßig unter Einstellungen > Sicherung herunterladen.
+// HIER-ADMIN-EMAIL durch dieselbe E-Mail ersetzen wie in firebase-config.js (adminEmail).
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Nur die Sammlungen der App sind erlaubt, alles andere ist gesperrt.
-    match /games/{id}    { allow read, write: if true; }
-    match /people/{id}   { allow read, write: if true; }
-    match /settings/{id} { allow read, write: if true; }
-    match /extra/{id}    { allow read, write: if true; }
-    match /assign/{id}   { allow read, write: if true; }
-    match /swaps/{id}    { allow read, write: if true; }
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'HIER-ADMIN-EMAIL';
+    }
+
+    // Spiele, Kader, Einstellungen, Nachträge: alle lesen, nur Admin schreibt
+    match /games/{id}    { allow read: if true; allow write: if isAdmin(); }
+    match /people/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /extra/{id}    { allow read: if true; allow write: if isAdmin(); }
+
+    // Verantwortliche mit E-Mail und Merkliste der Erinnerungen: nur Admin
+    match /private/{id}  { allow read, write: if isAdmin(); }
+
+    // Eintragungen: jeder darf sich in ein freies Spiel eintragen,
+    // ändern und löschen darf nur der Admin (Ausnahme: "Gesehen" beim Losverfahren)
+    match /assign/{id} {
+      allow read: if true;
+      allow create: if isAdmin() || (
+        request.resource.data.keys().hasOnly(['personId', 'name', 'at'])
+        && request.resource.data.personId is string
+        && exists(/databases/$(database)/documents/games/$(id)));
+      allow update: if isAdmin()
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen']);
+      allow delete: if isAdmin();
+    }
+
+    // Tauschanfragen: jeder stellt und zieht offene zurück, Admin entscheidet
+    match /swaps/{id} {
+      allow read: if true;
+      allow create: if isAdmin() || (
+        request.resource.data.status == 'offen'
+        && request.resource.data.keys().hasOnly(['gameId', 'fromId', 'fromName', 'toId', 'toName', 'status', 'at', 'mailed']));
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || resource.data.status == 'offen';
+    }
   }
 }
