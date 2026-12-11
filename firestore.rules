@@ -1,0 +1,18 @@
+rules_version = '2';
+// Diese Regeln in der Firebase-Konsole unter Firestore > Regeln einfügen.
+//
+// Die Verwaltung ist mit dem Passwort in der App gesperrt (wie in der Claude-Version).
+// Firebase selbst kennt dieses Passwort nicht: Wer die Projektdaten aus firebase-config.js
+// nimmt und gezielt an der App vorbei schreibt, könnte Daten ändern. Für eine Schiri-Liste
+// im Verein ist das vertretbar; regelmäßig unter Einstellungen > Sicherung herunterladen.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Nur die Sammlungen der App sind erlaubt, alles andere ist gesperrt.
+    match /games/{id}    { allow read, write: if true; }
+    match /people/{id}   { allow read, write: if true; }
+    match /settings/{id} { allow read, write: if true; }
+    match /extra/{id}    { allow read, write: if true; }
+    match /assign/{id}   { allow read, write: if true; }
+    match /swaps/{id}    { allow read, write: if true; }
+  }
+}
