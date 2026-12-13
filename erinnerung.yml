@@ -1,0 +1,31 @@
+name: Schiri-Erinnerung
+
+on:
+  schedule:
+    # alle 3 Stunden zwischen 7:37 und 19:37 Uhr (deutsche Winterzeit; GitHub rechnet in UTC)
+    - cron: '37 6-18/3 * * *'
+  workflow_dispatch:
+    inputs:
+      testmail:
+        description: 'Testmail senden (geht immer raus, merkt nichts als gemeldet)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  erinnerung:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --no-save --no-audit --no-fund firebase-admin@14 nodemailer@10
+      - run: node erinnerung.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TESTMAIL: ${{ inputs.testmail }}
