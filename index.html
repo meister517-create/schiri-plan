@@ -15,7 +15,7 @@
    PICTURE: the game list itself, each game a card with a date block and a clear referee slot.
    COLOUR and TYPE: navy #072a6b and blue #0c3a8a on white and #f4f7fd, gold #e2b33c only for open games; Oswald + Inter as in the Deckel-App.
    LAYOUT: navy band with stats, tabs, then three views: Offen, Meine, Alle. */
-:root{color-scheme:light;--bg:light-dark(#ffffff,#081633);--card:light-dark(#ffffff,#0f2148);--ink:light-dark(#0d2350,#eaf0ff);--mute:light-dark(#3d5a99,#9fb0d6);--line:light-dark(#dbe3f3,#22386d);--navy:#072a6b;--blue:light-dark(#0c3a8a,#4f86e8);--soft:light-dark(#e6eefc,#16305f);--gold:#e2b33c;--goldsoft:light-dark(#fdf4dc,#3a3014);--err:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1d6b3a,#6fd39a)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#081633);--card:light-dark(#ffffff,#0f2148);--ink:light-dark(#0d2350,#eaf0ff);--mute:light-dark(#3d5a99,#9fb0d6);--line:light-dark(#dbe3f3,#22386d);--navy:#072a6b;--blue:light-dark(#0c3a8a,#4f86e8);--soft:light-dark(#e6eefc,#16305f);--gold:#e2b33c;--goldsoft:light-dark(#fdf4dc,#3a3014);--goldtext:light-dark(#7a5a00,var(--gold));--golddeep:#b8861a;--goldline:#c9971f;--goldedge:light-dark(#efd48a,#6b5520);--goldpale:#fff8e6;--err:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1d6b3a,#6fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -29,6 +29,15 @@ h1{font-size:clamp(34px,6vw,48px);font-weight:700}h2{font-size:26px;margin:28px 
 .logo{align-self:center;margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--navy);text-align:center;flex:none}.logo img{display:block;width:clamp(164px,27vw,290px);max-width:40vw;height:auto;mix-blend-mode:multiply}.logo small{font:600 13px/1.15 Oswald,sans-serif;letter-spacing:.03em}
 body:not([data-view=spiele]) :is(#stats,.bar,#pastInfo,#alert){display:none!important}
 body:not([data-view=spiele]) .top{padding-bottom:18px}
+.logo[hidden]{display:none}
+h4{font:600 17px/1.2 Oswald,sans-serif;margin:18px 0 8px}
+.logoprev{display:flex;align-items:center;justify-content:center;min-height:90px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:#fff;max-width:340px}.logoprev img{max-width:100%;max-height:120px;mix-blend-mode:multiply}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}.sw{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:20px;min-height:40px;padding:0 12px 0 6px;font-weight:600;font-size:14px}.sw.on{border:2px solid var(--navy)}
+.sw i{display:inline-flex;border-radius:50%;overflow:hidden;width:26px;height:26px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}.sw i b{flex:1}
+input[type=color]{width:64px;padding:4px;cursor:pointer}
+body.choose :is(#stats,.bar,#pastInfo,#alert,.filters,.me,#tabs,#losNote){display:none!important}
+.choosebox{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:18px}.choosebox button{min-width:min(220px,100%);min-height:72px;font:600 26px/1 Oswald,sans-serif}
+.arealine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 body.locked :is(#stats,.bar,#pastInfo,#alert,.filters){display:none!important}
 .opencard{border:2px solid var(--blue);border-style:solid;padding:36px 20px}.opencard .cd{font:700 28px/1.2 Oswald,sans-serif;color:var(--navy);margin:6px 0}
 .hwrap{display:flex;gap:16px;align-items:start;justify-content:space-between}.hleft{display:grid;gap:12px;justify-items:start}
@@ -40,10 +49,10 @@ body[data-view=verwaltung] .me{display:none}
 .stat{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .stat b{display:block;font:700 clamp(28px,5vw,40px)/1 Oswald,sans-serif}
 .stat span{font-size:14px;color:var(--blue)}
-.stat.y b{color:#b8861a}
+.stat.y b{color:var(--golddeep)}
 .bar{height:8px;background:var(--soft);border-radius:4px;margin-top:16px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .6s}
-.alert{background:var(--goldsoft);color:var(--ink);border:2px solid #c9971f;border-radius:14px;padding:14px 18px;font-weight:600;margin:20px max(5vw,16px) 0}
+.alert{background:var(--goldsoft);color:var(--ink);border:2px solid var(--goldline);border-radius:14px;padding:14px 18px;font-weight:600;margin:20px max(5vw,16px) 0}
 .alert .wrap{max-width:none}
 @media(min-width:1140px){.alert{max-width:1040px;margin:20px auto 0}}
 .alert ul{margin:6px 0 0;padding-left:20px;font-weight:500}
@@ -59,7 +68,7 @@ body{padding-bottom:140px}html{scroll-padding-bottom:110px}
 .seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .seg .n{font-size:13px;font-weight:700;background:var(--soft);color:var(--blue);border-radius:10px;padding:1px 8px}
 .seg button.on .n{background:rgba(255,255,255,.18);color:#fff}
-.seg button[data-f=offen] .n{background:var(--goldsoft);color:light-dark(#7a5a00,var(--gold))}
+.seg button[data-f=offen] .n{background:var(--goldsoft);color:var(--goldtext)}
 .seg button[data-f=offen].on .n{background:var(--gold);color:var(--navy)}
 button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
@@ -77,7 +86,7 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace}
 .mon{margin:26px 0 10px;color:var(--mute);font-size:17px;font-weight:500}
 .list{display:grid;gap:10px}
 .game{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(210px,auto);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 12px}
-.game.open{border-color:light-dark(#efd48a,#6b5520)}
+.game.open{border-color:var(--goldedge)}
 .game.urgent{border:2px solid var(--gold);background:var(--goldsoft)}
 .game.past{opacity:.6}
 .date{background:var(--soft);color:var(--blue);border-radius:10px;text-align:center;padding:6px 0;line-height:1.1}
@@ -87,14 +96,14 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace}
 .tm{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:1px 8px;margin-right:6px;font:600 14px/1.5 Oswald,sans-serif;letter-spacing:.03em}
 .meta{color:var(--mute);font-size:14px;margin-top:2px}
 .meta .t{font-weight:700;color:var(--ink);white-space:nowrap}
-.due{font-style:normal;font-weight:700;color:light-dark(#7a5a00,var(--gold))}
+.due{font-style:normal;font-weight:700;color:var(--goldtext)}
 .ref{display:flex;flex-direction:column;align-items:end;gap:6px;text-align:right}
 .rl{font-size:12px;font-weight:600;color:var(--mute)}
 .who{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:17px;padding:8px 14px;border-radius:10px;background:var(--blue);color:#fff;white-space:nowrap}
 .who svg{flex:none}
 .whorow{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}.whorow .swapb{flex:none}.whorow.end{margin-inline-start:auto}
 .losb{display:inline-block;white-space:nowrap;padding:3px 9px;border-radius:999px;background:var(--gold);color:var(--navy);font:600 12px/1.3 Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
-.losnote{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border:2px solid var(--gold);border-radius:14px;background:#fff8e6;color:var(--navy)}
+.losnote{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border:2px solid var(--gold);border-radius:14px;background:var(--goldpale);color:var(--navy)}
 .who.mine{background:var(--navy);box-shadow:0 0 0 3px var(--gold)}
 .who.none{background:none;color:var(--mute);font-weight:500;font-size:15px;padding:0}
 .ops{display:flex;flex-wrap:wrap;gap:6px;justify-content:end}
@@ -106,7 +115,7 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vert
 th{font-size:14px;color:var(--mute);font-weight:600;background:var(--soft)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .tag{display:inline-block;padding:2px 10px;border-radius:6px;font-size:14px;font-weight:600}
-.tag.ok{color:var(--ok)}.tag.off{background:var(--soft);color:var(--mute)}.tag.ex{background:var(--goldsoft);color:light-dark(#7a5a00,var(--gold))}
+.tag.ok{color:var(--ok)}.tag.off{background:var(--soft);color:var(--mute)}.tag.ex{background:var(--goldsoft);color:var(--goldtext)}
 .lock{max-width:640px}.pwl{flex:1 1 320px}.pwbox{position:relative;display:block}.pwbox input{width:100%;padding-right:52px}.eye{position:absolute;right:2px;top:50%;transform:translateY(-50%);border:0;background:none;min-height:40px;padding:0 10px;color:var(--mute)}
 .hist td details summary{cursor:pointer;font-weight:700}.hist ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}.cur{background:var(--gold);color:var(--navy)}
 .picker{grid-column:1/-1;scroll-margin-bottom:110px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding-top:10px;border-top:1px solid var(--line)}
@@ -187,13 +196,14 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <p class="note">Kader, Saisons, Import und das Bearbeiten von Spielen sind nur für den Admin.</p>
   <div class="row"><label class="pwl">Passwort <span class="pwbox"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="pwEye" class="eye" aria-label="Passwort anzeigen" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path id="eyeX" d="M4 4l16 16" stroke="currentColor" stroke-width="2" hidden/></svg></button></span></label><button class="pri">Entsperren</button></div>
   <p class="err" id="pwErr" hidden>Falsches Passwort.</p>
+  <p class="note arealine">Bereich: <b class="areaName"></b> <button type="button" class="ghost small" id="areaSwitch">Bereich wechseln</button></p>
  </form>
  <div id="adminPanel" hidden>
   <div class="filters">
    <div class="seg asub" id="asub" role="group" aria-label="Verwaltung"><button data-s="kader" class="on">Kader</button><button data-s="zuw">Zuweisungen</button><button data-s="los">Losverfahren</button><button data-s="tausch">Tausch <span class="n" id="nSwap" hidden></span></button><button data-s="saisons">Import</button><button data-s="einst">Einstellungen</button></div>
-   <button type="button" class="ghost" id="logout">Verwaltung sperren</button>
+   <span class="row"><button type="button" class="ghost" id="areaGo" hidden></button><button type="button" class="ghost" id="logout">Verwaltung sperren</button></span>
   </div>
-  <p class="err" id="noRights" hidden>Angemeldet, aber ohne Schreibrechte: In firestore.rules steht eine andere Admin-E-Mail als in firebase-config.js.</p>
+  <p class="err" id="noRights" hidden>Angemeldet, aber ohne Schreibrechte für diesen Bereich: Bitte die neuen Regeln aus firestore.rules in Firebase unter Firestore &gt; Regeln einfügen und veröffentlichen.</p>
   <div class="sub-v" data-s="kader">
    <form id="pForm" class="card row">
     <label>Neue Person <input id="pName" required maxlength="60" placeholder="Name"></label>
@@ -283,6 +293,18 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="row" style="margin-top:10px"><label>Verantwortlich 3 <input id="r3n" placeholder="Name (optional)" maxlength="60"></label><label class="wide">E-Mail <input id="r3e" type="email" placeholder="name@beispiel.de" maxlength="120" autocomplete="off"></label></div>
     <button class="pri" style="margin-top:16px">Speichern</button>
    </form>
+   <div class="card" id="look">
+    <h3>Aussehen</h3>
+    <p class="note">Logo und Farben gelten nur für den Bereich <b class="areaName"></b> und sind für alle sofort sichtbar.</p>
+    <h4>Logo auf der Startseite</h4>
+    <div class="logoprev" id="lkPrev"></div>
+    <div class="row" style="margin-top:10px"><label class="ghost" style="cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--blue);border-radius:8px;font-weight:600">Eigenes Logo hochladen <input type="file" id="lkFile" accept="image/*" hidden></label><button type="button" class="ghost" id="lkStd">Vereinslogo (Standard)</button><button type="button" class="ghost" id="lkNone">Kein Logo</button></div>
+    <p class="note">PNG mit durchsichtigem Hintergrund sieht am besten aus. Große Bilder werden automatisch verkleinert.</p>
+    <h4>Farbkonzept</h4>
+    <div class="swatches" id="lkSw"></div>
+    <div class="row" style="margin-top:12px"><label>Hauptfarbe <input type="color" id="lkMain"></label><label>Akzentfarbe <input type="color" id="lkAcc"></label><button type="button" class="pri" id="lkSave">Farben speichern</button><button type="button" class="ghost" id="lkReset">Standardfarben</button></div>
+    <p class="note">Beim Antippen siehst du die Farben sofort als Vorschau. Gespeichert wird erst mit „Farben speichern“.</p>
+   </div>
    <div class="card">
     <h3>Sicherung</h3>
     <p class="note">Alle Daten als Datei herunterladen oder eine Sicherung einspielen (auch die Datei aus der Claude-Version). Beim Einspielen werden gleiche Einträge überschrieben, nichts wird gelöscht.</p>
@@ -300,8 +322,21 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Bereiche: Herren liegen wie bisher direkt in der Datenbank, Damen unter bereiche/damen/ */
+const AREAS={herren:{name:'Herren',pre:'',team:'H'},damen:{name:'Damen',pre:'bereiche/damen/',team:'D'}};
+let AREA=(location.search.slice(1).toLowerCase().match(/(?:^|[&=])(herren|damen)(?=&|$)/)||[])[1]||'';
+try{if(AREA)localStorage.setItem('schiri-bereich',AREA);else AREA=localStorage.getItem('schiri-bereich')||''}catch(e){}
+if(!AREAS[AREA])AREA='';
+const AR=AREAS[AREA]||AREAS.herren,OTHER=AREA==='damen'?'herren':'damen';
+const ME_KEY=AREA==='damen'?'schiri-me-damen':'schiri-me';
+const D=path=>S.db.doc(AR.pre+path),C=name=>S.db.collection(AR.pre+name);
+const cfgMail=k=>{const v=String(window.FIREBASE_CONFIG?.[k]||'').trim().toLowerCase();return /hier/.test(v)||!v.includes('@')?'':v};
+const GESAMT=cfgMail('adminEmail');
+const areaMail=a=>a==='damen'?(cfgMail('damenAdminEmail')||(GESAMT?GESAMT.replace('@','+damen@'):'')):'';
+const mayAdmin=m=>{m=String(m||'').toLowerCase();return !!m&&(m===GESAMT||m===areaMail(AREA))};
+document.title='Schiri-Plan'+(AREA?' '+AR.name:'');
 const S={games:[],assign:{},extra:[],swaps:[],people:[],settings:{season:'',responsible:'',leadDays:5},admin:false,me:'',filter:'offen',db:null,got:{}};
-try{S.me=localStorage.getItem('schiri-me')||''}catch(e){}
+try{S.me=localStorage.getItem(ME_KEY)||''}catch(e){}
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>ymd(new Date());
@@ -316,7 +351,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3500)};
 const fail=e=>toast(e?.code==='permission-denied'||e?.code==='invalid_argument'?'Keine Schreibrechte. Bitte beim Admin melden.':e?.code==='quota_exceeded'?'Datenbank voll: '+(e.message||''):'Speichern fehlgeschlagen. Bitte noch einmal versuchen.');
 const seasonGames=()=>S.games.filter(g=>g.season===S.settings.season);
-const gameTeam=g=>{if(!g)return'';const m=(g.kind==='team'?g.home:'')||'';const x=(m+' '+(g.home||'')+' '+(g.away||'')).match(/\bH\s?([12])\b/i);return x?'H'+x[1]:''};
+const TEAM_RE=new RegExp('\\b'+AR.team+'\\s?([12])\\b','i');
+const gameTeam=g=>{if(!g)return'';const m=(g.kind==='team'?g.home:'')||'';const x=(m+' '+(g.home||'')+' '+(g.away||'')).match(TEAM_RE);return x?AR.team+x[1]:''};
 const allowed=(p,g)=>{const gt=gameTeam(g);return !p.team||!gt||p.team!==gt};
 const eligible=()=>S.people.filter(p=>p.available!==false&&!p.exempt).sort((a,b)=>a.name.localeCompare(b.name,'de'));
 const hash=s=>{let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36)};
@@ -334,7 +370,7 @@ function stats(){const st={},t=today();
 function renderHead(){
  const t=today(),all=seasonGames(),sg=all.filter(g=>g.date>=t),past=all.length-sg.length,pastOpen=all.filter(g=>g.date<t&&!S.assign[g.id]).length,set=sg.filter(g=>S.assign[g.id]).length,open=sg.length-set;
  const urgent=sg.filter(g=>!S.assign[g.id]&&g.date>=t&&daysTo(g.date)<=lead()).sort((a,b)=>a.date.localeCompare(b.date));
- $('#seasonLbl').textContent=S.settings.season?`Saison ${S.settings.season}`:'Noch keine Saison angelegt';
+ $('#seasonLbl').textContent=AR.name+' · '+(S.settings.season?`Saison ${S.settings.season}`:'noch keine Saison angelegt');
  $('#stats').innerHTML=[[sg.length,'kommende Spiele'],[set,'davon besetzt'],[open,'davon offen'],[urgent.length,`offen in ≤ ${lead()} Tagen`,'y']].map(([n,l,c])=>`<div class="stat ${c||''}"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
  $('#pastInfo').textContent=past?`Dazu ${past} bereits gespielte Spiele${pastOpen?`, davon ${pastOpen} ohne Schiri`:''}. Sichtbar mit „Vergangene Spiele zeigen“.`:'';
  $('#barFill').style.width=sg.length?Math.round(set/sg.length*100)+'%':'0';
@@ -361,7 +397,7 @@ function renderLosNote(lk){const n=$('#losNote');if(!n)return;
  const t=today(),l=lk||!S.me?[]:seasonGames().filter(g=>g.date>=t&&S.assign[g.id]?.personId===S.me&&S.assign[g.id].los&&!S.assign[g.id].seen).sort((a,b)=>a.date.localeCompare(b.date));
  n.innerHTML=l.map(g=>{const d=toD(g.date);return `<div class="losnote"><span>🎰 Du wurdest für <b>${esc(g.kind==='team'?g.home+' '+g.away:g.home+' – '+g.away)}</b> am ${WD[d.getDay()]}, ${d.getDate()}. ${MS[d.getMonth()]}${g.time?' um '+esc(g.time)+(g.time.includes('+')?'':' Uhr'):''} als Schiri ausgelost 🏆</span><button class="pri small" data-seen="${esc(g.id)}">Gesehen</button></div>`}).join('')}
 $('#losNote').addEventListener('click',async e=>{const b=e.target.closest('button[data-seen]');if(!b||!S.db)return;b.disabled=true;
- try{await S.db.doc('assign/'+b.dataset.seen).update({seen:true})}catch(err){b.disabled=false;fail(err)}});
+ try{await D('assign/'+b.dataset.seen).update({seen:true})}catch(err){b.disabled=false;fail(err)}});
 function renderGames(){
  const el=$('#games');if(!S.got.games)return;renderLosNote(locked());
  const lk=locked();wasLocked=lk;document.body.classList.toggle('locked',lk);
@@ -403,7 +439,7 @@ function renderPeople(){
  if(!ps.length){box.innerHTML=`<div class="empty"><b>Noch niemand im Kader.</b><p>Oben Namen hinzufügen.</p></div>`;return}
  box.innerHTML=`<table class="stack hist"><thead><tr><th>Name</th><th>Status</th><th class="num">Gepfiffen</th><th class="num">Eingetragen</th>${S.admin?'<th>Bearbeiten</th>':''}</tr></thead><tbody>${ps.map(p=>{const s=st[p.id]||{done:0,up:0};
   const status=p.exempt?`<span class="tag ex">Befreit${p.reason?': '+esc(p.reason):''}</span>`:p.available===false?'<span class="tag off">Nicht verfügbar</span>':'<span class="tag ok">Verfügbar</span>';
-  return `<tr data-id="${esc(p.id)}"><td>${renId===p.id?`<span class="ren"><input data-nm value="${esc(p.name)}" maxlength="60" aria-label="Neuer Name"><button class="pri small" data-nmsave>Speichern</button><button class="ghost small" data-nmcancel>Abbrechen</button></span>`:`<b>${esc(p.name)}</b>`}${p.team?` <span class="tag teamt">${esc(p.team)}</span>`:''}${p.group==='TW'?' <span class="tag off">TW</span>':''}</td><td>${status}</td><td class="num">${s.done}</td><td class="num">${s.up}</td>${S.admin?`<td><div class="pact"><span class="tseg" role="group" aria-label="Mannschaft">${['H1','H2',''].map(t=>`<button type="button" data-team="${t}" class="${(p.team||'')===t?'on':''}">${t||'–'}</button>`).join('')}</span><span class="prow"><label class="chk"><input type="checkbox" data-av ${p.available!==false?'checked':''}> verfügbar</label><label class="chk"><input type="checkbox" data-ex ${p.exempt?'checked':''}> befreit</label></span><input data-rs aria-label="Grund der Befreiung" placeholder="Grund, z. B. Jugendwart" maxlength="80" value="${esc(p.reason||'')}" ${p.exempt?'':'hidden'}><span class="prow"><button class="ghost small" data-ren>Umbenennen</button><button class="ghost small" data-del>Entfernen</button></span></div></td>`:''}</tr>`}).join('')}</tbody></table>`;
+  return `<tr data-id="${esc(p.id)}"><td>${renId===p.id?`<span class="ren"><input data-nm value="${esc(p.name)}" maxlength="60" aria-label="Neuer Name"><button class="pri small" data-nmsave>Speichern</button><button class="ghost small" data-nmcancel>Abbrechen</button></span>`:`<b>${esc(p.name)}</b>`}${p.team?` <span class="tag teamt">${esc(p.team)}</span>`:''}${p.group==='TW'?' <span class="tag off">TW</span>':''}</td><td>${status}</td><td class="num">${s.done}</td><td class="num">${s.up}</td>${S.admin?`<td><div class="pact"><span class="tseg" role="group" aria-label="Mannschaft">${[AR.team+'1',AR.team+'2',''].map(t=>`<button type="button" data-team="${t}" class="${(p.team||'')===t?'on':''}">${t||'–'}</button>`).join('')}</span><span class="prow"><label class="chk"><input type="checkbox" data-av ${p.available!==false?'checked':''}> verfügbar</label><label class="chk"><input type="checkbox" data-ex ${p.exempt?'checked':''}> befreit</label></span><input data-rs aria-label="Grund der Befreiung" placeholder="Grund, z. B. Jugendwart" maxlength="80" value="${esc(p.reason||'')}" ${p.exempt?'':'hidden'}><span class="prow"><button class="ghost small" data-ren>Umbenennen</button><button class="ghost small" data-del>Entfernen</button></span></div></td>`:''}</tr>`}).join('')}</tbody></table>`;
 }
 $('#people').addEventListener('focusout',()=>setTimeout(()=>{if(pendingPeople)renderPeople()},0));
 
@@ -447,8 +483,8 @@ function renderSwaps(){const el=$('#swapList');if(!el)return;const pend=S.swaps.
  el.innerHTML=(pend.length?pend.map(x=>card(x,`<div class="ops"><button class="pri" data-acc="${esc(x.id)}">Annehmen</button><button class="ghost" data-rej="${esc(x.id)}">Ablehnen</button></div>`)).join(''):'<div class="empty">Keine offenen Tauschanfragen.</div>')
   +(done.length?`<h3 style="margin:24px 0 10px">Zuletzt entschieden</h3>${done.map(x=>card(x,`<span class="tag ${x.status==='angenommen'?'ok':'off'}">${x.status==='angenommen'?'Angenommen':'Abgelehnt'}</span>`)).join('')}`:'')}
 $('#swapList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.acc||b.dataset.rej;if(!id)return;const x=S.swaps.find(y=>y.id===id);if(!x)return;b.disabled=true;
- try{if(b.dataset.acc){await S.db.doc('assign/'+x.gameId).set({personId:x.toId,name:x.toName,at:new Date().toISOString()});await S.db.doc('swaps/'+id).update({status:'angenommen',decidedAt:new Date().toISOString()});toast('Tausch angenommen: '+x.toName+' pfeift.')}
-  else{await S.db.doc('swaps/'+id).update({status:'abgelehnt',decidedAt:new Date().toISOString()});toast('Tausch abgelehnt.')}}catch(err){fail(err);b.disabled=false}});
+ try{if(b.dataset.acc){await D('assign/'+x.gameId).set({personId:x.toId,name:x.toName,at:new Date().toISOString()});await D('swaps/'+id).update({status:'angenommen',decidedAt:new Date().toISOString()});toast('Tausch angenommen: '+x.toName+' pfeift.')}
+  else{await D('swaps/'+id).update({status:'abgelehnt',decidedAt:new Date().toISOString()});toast('Tausch abgelehnt.')}}catch(err){fail(err);b.disabled=false}});
 function renderAssign(){const el=$('#assignList');if(!el||!S.got.games)return;const t=today();
  const all=$('#zAll').checked;const list=seasonGames().filter(g=>g.date>=t&&(all||!S.assign[g.id])).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
  if(!list.length){el.innerHTML='<div class="empty"><b>Alle kommenden Spiele sind besetzt.</b></div>';return}
@@ -458,9 +494,9 @@ function renderAssign(){const el=$('#assignList');if(!el||!S.got.games)return;co
 $('#assignList').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.pick){openPick=openPick===b.dataset.pick?'':b.dataset.pick;renderAssign();showPicker($('#assignList'));return}
  if(b.dataset.pg){openPick='';await claim(b.dataset.pg,b.dataset.pp)}
- else if(b.dataset.rm){openPick='';try{await S.db.doc('assign/'+b.dataset.rm).delete();toast('Schiri entfernt.')}catch(err){fail(err)}}
+ else if(b.dataset.rm){openPick='';try{await D('assign/'+b.dataset.rm).delete();toast('Schiri entfernt.')}catch(err){fail(err)}}
  else if(b.dataset.delg){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich löschen?';setTimeout(()=>{b.dataset.sure='';b.textContent='Spiel löschen'},4000);return}
-  openPick='';try{await S.db.doc('games/'+b.dataset.delg).delete();if(S.assign[b.dataset.delg])await S.db.doc('assign/'+b.dataset.delg).delete();toast('Spiel gelöscht.')}catch(err){fail(err)}}});
+  openPick='';try{await D('games/'+b.dataset.delg).delete();if(S.assign[b.dataset.delg])await D('assign/'+b.dataset.delg).delete();toast('Spiel gelöscht.')}catch(err){fail(err)}}});
 $('#zAll').addEventListener('change',renderAssign);
 
 const L={game:'',out:new Set(),add:new Set(),spinning:false,win:''};
@@ -502,7 +538,41 @@ const toLocalInput=d=>d?`${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`:
 function renderSettings(){const f=document.activeElement;if($('#sForm').contains(f))return;
  $('#sLead').value=lead();$('#sOpen').value=toLocalInput(openAt());const c=S.contacts||{};for(const k of ['r1','r2','r3']){$('#'+k+'n').value=c[k]?.name||'';$('#'+k+'e').value=c[k]?.email||''}}
 
-function renderAll(){renderHead();renderMe();renderGames();renderPeople();renderHist();renderSeasons();renderAssign();renderSwaps();renderLos();renderSettings()}
+function renderAll(){applyLook();renderLook();renderHead();renderMe();renderGames();renderPeople();renderHist();renderSeasons();renderAssign();renderSwaps();renderLos();renderSettings()}
+
+/* Aussehen: Logo und Farben pro Bereich (settings/main: logo, colors) */
+const DEF_COL={main:'#072a6b',accent:'#e2b33c'};
+const PRESETS=[['Blau / Gold (Standard)','#072a6b','#e2b33c'],['Rot / Gelb','#9e1b1f','#f2b705'],['Grün / Gold','#14532d','#e9b949'],['Schwarz / Gelb','#1c1c1c','#f5c400'],['Lila / Rosa','#4a1d6e','#f28ab2'],['Petrol / Orange','#0b4f5c','#f4a259'],['Bordeaux / Sand','#5c1a2b','#e6c79c']];
+const LOOK_KEY='schiri-look-'+(AREA||'herren');
+let lookPreview=null;
+const hexOk=v=>/^#[0-9a-f]{6}$/i.test(String(v||''));
+function applyColors(c){const r=document.documentElement.style;const on=c&&hexOk(c.main)&&hexOk(c.accent)&&(c.main.toLowerCase()!==DEF_COL.main||c.accent.toLowerCase()!==DEF_COL.accent);
+ const V={'--navy':m=>m,'--blue':m=>`color-mix(in srgb,${m} 85%,#4f86e8)`,'--ink':m=>`color-mix(in srgb,${m} 80%,#000)`,'--mute':m=>`color-mix(in srgb,${m} 72%,#fff)`,'--soft':m=>`color-mix(in srgb,${m} 10%,#fff)`,'--line':m=>`color-mix(in srgb,${m} 16%,#fff)`};
+ const G={'--gold':a=>a,'--goldsoft':a=>`color-mix(in srgb,${a} 16%,#fff)`,'--goldpale':a=>`color-mix(in srgb,${a} 10%,#fff)`,'--goldtext':a=>`color-mix(in srgb,${a} 45%,#000)`,'--golddeep':a=>`color-mix(in srgb,${a} 75%,#000)`,'--goldline':a=>`color-mix(in srgb,${a} 85%,#000)`,'--goldedge':a=>`color-mix(in srgb,${a} 55%,#fff)`};
+ for(const k of [...Object.keys(V),...Object.keys(G)])r.removeProperty(k);
+ if(!on)return;for(const[k,f]of Object.entries(V))r.setProperty(k,f(c.main));for(const[k,f]of Object.entries(G))r.setProperty(k,f(c.accent))}
+function applyLogo(l){const box=$('#logo'),img=box.querySelector('img');box.hidden=l==='none';if(l==='none')return;img.src=l&&/^data:image\//.test(l)?l:'logo.png';
+ for(const x of document.querySelectorAll('link[rel=icon]'))x.href=img.src}
+function applyLook(){const c=lookPreview||S.settings.colors;applyColors(c);applyLogo(S.settings.logo);
+ try{localStorage.setItem(LOOK_KEY,JSON.stringify({colors:S.settings.colors||null,logo:S.settings.logo||''}))}catch(e){}}
+try{const c=JSON.parse(localStorage.getItem(LOOK_KEY)||'null');if(c&&AREA){applyColors(c.colors);applyLogo(c.logo)}}catch(e){}
+function renderLook(){if(!$('#lkSw'))return;const cur=lookPreview||S.settings.colors||DEF_COL;
+ const l=S.settings.logo;$('#lkPrev').innerHTML=l==='none'?'<span class="note">Kein Logo</span>':`<img src="${esc(l&&/^data:image\//.test(l)?l:'logo.png')}" alt="Logo-Vorschau">`;
+ $('#lkSw').innerHTML=PRESETS.map(([n,m,a])=>`<button type="button" class="sw ${cur.main.toLowerCase()===m&&cur.accent.toLowerCase()===a?'on':''}" data-m="${m}" data-a="${a}"><i><b style="background:${m}"></b><b style="background:${a}"></b></i>${esc(n)}</button>`).join('');
+ if(document.activeElement!==$('#lkMain'))$('#lkMain').value=cur.main;if(document.activeElement!==$('#lkAcc'))$('#lkAcc').value=cur.accent}
+const lookTry=()=>{lookPreview={main:$('#lkMain').value,accent:$('#lkAcc').value};applyLook();renderLook()};
+$('#lkSw').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;$('#lkMain').value=b.dataset.m;$('#lkAcc').value=b.dataset.a;lookTry()});
+$('#lkMain').addEventListener('input',lookTry);$('#lkAcc').addEventListener('input',lookTry);
+$('#lkSave').addEventListener('click',async()=>{const c={main:$('#lkMain').value.toLowerCase(),accent:$('#lkAcc').value.toLowerCase()};await saveSet({colors:c},'Farben gespeichert.');lookPreview=null;applyLook();renderLook()});
+$('#lkReset').addEventListener('click',async()=>{await saveSet({colors:null},'Standardfarben wiederhergestellt.');lookPreview=null;applyLook();renderLook()});
+$('#lkStd').addEventListener('click',()=>saveSet({logo:''},'Vereinslogo wird angezeigt.'));
+$('#lkNone').addEventListener('click',()=>saveSet({logo:'none'},'Logo ausgeblendet.'));
+function shrinkImage(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);
+  const enc=max=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*k));cv.height=Math.max(1,Math.round(im.naturalHeight*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+   let d=cv.toDataURL('image/png');if(d.length>300000){const w=cv.toDataURL('image/webp',.9);if(w.startsWith('data:image/webp')&&w.length<d.length)d=w}return d};
+  let d=enc(700);if(d.length>300000)d=enc(450);if(d.length>300000)d=enc(300);res(d)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('bild'))};im.src=u})}
+$('#lkFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=await shrinkImage(f);if(d.length>700000){toast('Das Bild ist zu groß. Bitte ein kleineres nehmen.');return}await saveSet({logo:d},'Logo gespeichert.')}catch(err){toast('Das Bild konnte nicht gelesen werden. Bitte PNG oder JPG nehmen.')}});
 
 /* routing */
 const VIEWS=['spiele','historie','verwaltung'];
@@ -512,21 +582,27 @@ function route(){let v=location.hash.slice(1);if(v==='kader'||v==='saison')v='ve
 addEventListener('hashchange',route);route();
 
 /* verwaltung */
-function applyAdmin(){$('#lock').hidden=S.admin;$('#adminPanel').hidden=!S.admin;$('#noRights').hidden=!(S.admin&&S.db&&S.canEdit===false);renderAll()}
+function applyAdmin(){if(!S.admin&&lookPreview){lookPreview=null}$('#areaGo').hidden=!S.gesamt;$('#areaGo').textContent='Zu '+(OTHER==='damen'?'den Damen':'den Herren')+' wechseln';$('#lock').hidden=S.admin;$('#adminPanel').hidden=!S.admin;$('#noRights').hidden=!(S.admin&&S.db&&S.canEdit===false);renderAll()}
 $('#lock').addEventListener('submit',async e=>{e.preventDefault();$('#pwErr').hidden=true;const v=$('#pw').value;
  if(!S.db){toast('Datenbank nicht verbunden: '+(S.dbWhy||'firebase-config.js prüfen.'));return}
- try{await firebase.auth().signInWithEmailAndPassword(String(window.FIREBASE_CONFIG.adminEmail||'').trim(),v);$('#pw').value='';toast('Verwaltung entsperrt.')}
- catch(err){$('#pwErr').hidden=false;if(err?.code&&!/invalid-credential|wrong-password|user-not-found|invalid-email|missing-password|too-many/.test(err.code))toast('Anmeldung nicht möglich ('+err.code+'). Siehe Anleitung, Fehlerhilfe.');else if(/too-many/.test(err?.code||''))toast('Zu viele Versuche. Bitte ein paar Minuten warten.')}});
+ const mails=[areaMail(AREA),GESAMT].filter((m,i,a)=>m&&a.indexOf(m)===i);let err=null;
+ if(!mails.length){toast('In firebase-config.js fehlt adminEmail.');return}
+ for(const m of mails){try{await firebase.auth().signInWithEmailAndPassword(m,v);err=null;break}catch(x){err=x;if(!/invalid-credential|wrong-password|user-not-found|invalid-login/.test(x?.code||''))break}}
+ if(!err){$('#pw').value='';toast('Verwaltung '+AR.name+' entsperrt.')}
+ else{$('#pwErr').hidden=false;if(err?.code&&!/invalid-credential|wrong-password|user-not-found|invalid-email|missing-password|too-many/.test(err.code))toast('Anmeldung nicht möglich ('+err.code+'). Siehe Anleitung, Fehlerhilfe.');else if(/too-many/.test(err?.code||''))toast('Zu viele Versuche. Bitte ein paar Minuten warten.')}});
 $('#pwEye').addEventListener('click',()=>{const i=$('#pw'),show=i.type==='password';i.type=show?'text':'password';$('#pwEye').setAttribute('aria-pressed',String(show));$('#pwEye').setAttribute('aria-label',show?'Passwort verbergen':'Passwort anzeigen');$('#eyeX').toggleAttribute('hidden',!show);i.focus()});
 $('#logout').addEventListener('click',()=>{firebase.auth().signOut()});
+$('#areaGo').addEventListener('click',()=>{location.href='?'+OTHER+'#verwaltung'});
+$('#areaSwitch').addEventListener('click',()=>{try{localStorage.removeItem('schiri-bereich')}catch(e){}location.href=location.pathname});
+for(const x of document.querySelectorAll('.areaName'))x.textContent=AR.name;
 $('#asub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('#asub').children)x.classList.toggle('on',x===b);for(const v of document.querySelectorAll('.sub-v'))v.hidden=v.dataset.s!==b.dataset.s});
-$('#seasons').addEventListener('click',async e=>{const b=e.target.closest('button[data-cur]');if(!b)return;try{await S.db.doc('settings/main').set({...S.settings,season:b.dataset.cur});toast('Aktuelle Saison: '+b.dataset.cur)}catch(err){fail(err)}});
+$('#seasons').addEventListener('click',async e=>{const b=e.target.closest('button[data-cur]');if(!b)return;try{await D('settings/main').set({...S.settings,season:b.dataset.cur});toast('Aktuelle Saison: '+b.dataset.cur)}catch(err){fail(err)}});
 
 /* actions */
 async function claim(gameId,pid,los){
  if(locked()){toast('Die Eintragung ist noch nicht freigeschaltet.');return}
  if(!S.admin){const g=S.games.find(x=>x.id===gameId),p=S.people.find(x=>x.id===pid);if(p&&g&&!allowed(p,g)){toast(`Du spielst selbst ${p.team} und kannst dieses Spiel nicht pfeifen. Bei Verletzung bitte beim Admin melden.`);return}}
- const ref=S.db.doc('assign/'+gameId);
+ const ref=D('assign/'+gameId);
  try{
   const p=S.people.find(x=>x.id===pid);
   const taken=await S.db.runTransaction(async t=>{const s=await t.get(ref);const cur=s.exists?s.data():null;
@@ -543,17 +619,17 @@ $('#games').addEventListener('click',async e=>{
  else if(b.dataset.swG){const g=S.games.find(x=>x.id===b.dataset.swG),to=S.people.find(x=>x.id===b.dataset.swP),from=S.people.find(x=>x.id===S.me);if(!g||!to||!from)return;
   if(!(await ask('Tauschanfrage stellen?',`Möchtest du wirklich mit ${to.name} eine Tauschanfrage stellen?`)))return;
   openSwap='';b.disabled=true;
-  try{await S.db.collection('swaps').doc('s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({gameId:g.id,fromId:from.id,fromName:from.name,toId:to.id,toName:to.name,status:'offen',at:new Date().toISOString(),mailed:false});toast('Tauschanfrage gesendet. Der Admin muss sie noch freigeben.')}catch(err){fail(err)}renderGames()}
- else if(b.dataset.unswap){try{await S.db.doc('swaps/'+b.dataset.unswap).delete();toast('Tauschanfrage zurückgezogen.')}catch(err){fail(err)}}
+  try{await C('swaps').doc('s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({gameId:g.id,fromId:from.id,fromName:from.name,toId:to.id,toName:to.name,status:'offen',at:new Date().toISOString(),mailed:false});toast('Tauschanfrage gesendet. Der Admin muss sie noch freigeben.')}catch(err){fail(err)}renderGames()}
+ else if(b.dataset.unswap){try{await D('swaps/'+b.dataset.unswap).delete();toast('Tauschanfrage zurückgezogen.')}catch(err){fail(err)}}
 });
 $('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.filter=b.dataset.f;for(const x of $('#flt').children)x.classList.toggle('on',x===b);renderGames()});
 $('#past').addEventListener('change',renderGames);
-$('#meSel').addEventListener('change',e=>{S.me=e.target.value;try{localStorage.setItem('schiri-me',S.me)}catch(err){}renderGames()});
+$('#meSel').addEventListener('change',e=>{S.me=e.target.value;try{localStorage.setItem(ME_KEY,S.me)}catch(err){}renderGames()});
 
 $('#pForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('#pName').value.trim();if(!n)return;
  if(S.people.some(p=>p.name.toLowerCase()===n.toLowerCase())){toast(n+' ist schon im Kader.');return}
- try{await S.db.collection('people').doc('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({name:n,group:$('#pGroup').value,available:true,exempt:false,reason:''});$('#pName').value='';toast(n+' hinzugefügt.')}catch(err){fail(err)}});
-$('#people').addEventListener('change',async e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;const ref=S.db.doc('people/'+tr.dataset.id);const t=e.target;
+ try{await C('people').doc('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({name:n,group:$('#pGroup').value,available:true,exempt:false,reason:''});$('#pName').value='';toast(n+' hinzugefügt.')}catch(err){fail(err)}});
+$('#people').addEventListener('change',async e=>{const tr=e.target.closest('tr[data-id]');if(!tr)return;const ref=D('people/'+tr.dataset.id);const t=e.target;
  try{if(t.hasAttribute('data-av'))await ref.update({available:t.checked});
   else if(t.hasAttribute('data-ex')){await ref.update({exempt:t.checked});if(t.checked)tr.querySelector('[data-rs]').hidden=false}
   else if(t.hasAttribute('data-rs'))await ref.update({reason:t.value.trim().slice(0,80)})}catch(err){fail(err)}});
@@ -565,26 +641,26 @@ $('#people').addEventListener('click',async e=>{
   const n=tr.querySelector('[data-nm]').value.trim();if(!n){toast('Bitte einen Namen eingeben.');return}
   if(S.people.some(p=>p.id!==id&&p.name.toLowerCase()===n.toLowerCase())){toast(n+' gibt es schon im Kader.');return}
   rb.disabled=true;
-  try{await S.db.doc('people/'+id).update({name:n});
-   for(const [gid,a] of Object.entries(S.assign))if(a.personId===id&&a.name!==n)await S.db.doc('assign/'+gid).update({name:n});
-   for(const x of S.extra)if(x.personId===id)await S.db.doc('extra/'+x.id).update({name:n});
-   for(const x of S.swaps)if(x.status==='offen'&&(x.fromId===id||x.toId===id))await S.db.doc('swaps/'+x.id).update(x.fromId===id?{fromName:n}:{toName:n});
+  try{await D('people/'+id).update({name:n});
+   for(const [gid,a] of Object.entries(S.assign))if(a.personId===id&&a.name!==n)await D('assign/'+gid).update({name:n});
+   for(const x of S.extra)if(x.personId===id)await D('extra/'+x.id).update({name:n});
+   for(const x of S.swaps)if(x.status==='offen'&&(x.fromId===id||x.toId===id))await D('swaps/'+x.id).update(x.fromId===id?{fromName:n}:{toName:n});
    renId='';document.activeElement.blur();renderPeople();toast('Umbenannt in '+n+'.')}catch(err){fail(err);rb.disabled=false}
-  return}const tb=e.target.closest('button[data-team]');if(tb){const tr=tb.closest('tr');try{await S.db.doc('people/'+tr.dataset.id).update({team:tb.dataset.team});toast('Mannschaft gespeichert.')}catch(err){fail(err)}return}const b=e.target.closest('button[data-del]');if(!b)return;const tr=b.closest('tr');
+  return}const tb=e.target.closest('button[data-team]');if(tb){const tr=tb.closest('tr');try{await D('people/'+tr.dataset.id).update({team:tb.dataset.team});toast('Mannschaft gespeichert.')}catch(err){fail(err)}return}const b=e.target.closest('button[data-del]');if(!b)return;const tr=b.closest('tr');
  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Wirklich entfernen?';setTimeout(()=>{b.dataset.sure='';b.textContent='Entfernen'},4000);return}
- try{await S.db.doc('people/'+tr.dataset.id).delete();toast('Entfernt. Bisherige Einsätze bleiben in der Historie.')}catch(err){fail(err)}});
+ try{await D('people/'+tr.dataset.id).delete();toast('Entfernt. Bisherige Einsätze bleiben in der Historie.')}catch(err){fail(err)}});
 
-const saveSet=async(d,msg)=>{try{const x={...S.settings,...d};delete x.responsible;await S.db.doc('settings/main').set(x);document.activeElement.blur();toast(msg)}catch(err){fail(err)}};
+const saveSet=async(d,msg)=>{try{const x={...S.settings,...d};delete x.responsible;await D('settings/main').set(x);document.activeElement.blur();toast(msg)}catch(err){fail(err)}};
 $('#fLead').addEventListener('submit',e=>{e.preventDefault();saveSet({leadDays:Math.min(30,Math.max(1,Number($('#sLead').value)||5))},'Benachrichtigung gespeichert.')});
 $('#fOpen').addEventListener('submit',e=>{e.preventDefault();const ov=$('#sOpen').value,o={...(S.settings.openAt||{})};if(ov)o[S.settings.season]=new Date(ov).toISOString();else delete o[S.settings.season];
  saveSet({openAt:o},ov?'Freischaltung gespeichert.':'Saison ist freigegeben.')});
 $('#fResp').addEventListener('submit',async e=>{e.preventDefault();
  const c={r1:{name:$('#r1n').value.trim(),email:$('#r1e').value.trim()},r2:{name:$('#r2n').value.trim(),email:$('#r2e').value.trim()},r3:{name:$('#r3n').value.trim(),email:$('#r3e').value.trim()}};
- try{await S.db.doc('private/contacts').set(c);document.activeElement.blur();toast('Verantwortliche gespeichert.')}catch(err){fail(err)}});
+ try{await D('private/contacts').set(c);document.activeElement.blur();toast('Verantwortliche gespeichert.')}catch(err){fail(err)}});
 $('#sOpenNow').addEventListener('click',()=>{$('#sOpen').value='';$('#fOpen').requestSubmit()});
 $('#aForm').addEventListener('submit',async e=>{e.preventDefault();if(!S.settings.season){toast('Bitte zuerst eine aktuelle Saison eintragen.');return}
  const g={date:$('#aDate').value,time:$('#aTime').value,home:$('#aHome').value.trim(),away:$('#aAway').value.trim(),venue:$('#aVenue').value.trim(),league:$('#aLeague').value.trim(),nr:''};
- try{await S.db.doc('games/'+gid(S.settings.season,g)).set({...g,season:S.settings.season});e.target.reset();toast('Spiel hinzugefügt.')}catch(err){fail(err)}});
+ try{await D('games/'+gid(S.settings.season,g)).set({...g,season:S.settings.season});e.target.reset();toast('Spiel hinzugefügt.')}catch(err){fail(err)}});
 $('#cpTpl').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#tpl').textContent);toast('Vorlage kopiert. In Excel einfügen oder als .csv speichern.')}catch(e){toast('Kopieren nicht möglich. Bitte Text markieren und kopieren.')}});
 
 /* import */
@@ -667,11 +743,11 @@ $('#iPrev').addEventListener('click',async e=>{if(e.target.id!=='iGo'||!P)return
  const b=e.target;b.disabled=true;const ids=new Set();let n=0;
  try{
   const known=new Map(S.people.map(p=>[p.name.toLowerCase(),p.id]));
-  for(const g of P.games){const id=gid(season,g);if(ids.has(id))continue;ids.add(id);const {ref,...doc}=g;await S.db.doc('games/'+id).set({...doc,season});n++;
-   if(ref&&!S.assign[id]){let pid=known.get(ref.toLowerCase());if(!pid){pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await S.db.doc('people/'+pid).set({name:ref,available:true,exempt:false,reason:''});known.set(ref.toLowerCase(),pid)}await S.db.doc('assign/'+id).set({personId:pid,name:ref,at:new Date().toISOString()})}b.textContent=`${n} von ${P.games.length} gespeichert …`;await sleep(60)}
-  if($('#iRemove')?.checked)for(const g of S.games.filter(x=>x.season===season&&!ids.has(x.id))){await S.db.doc('games/'+g.id).delete();if(S.assign[g.id])await S.db.doc('assign/'+g.id).delete();await sleep(60)}
+  for(const g of P.games){const id=gid(season,g);if(ids.has(id))continue;ids.add(id);const {ref,...doc}=g;await D('games/'+id).set({...doc,season});n++;
+   if(ref&&!S.assign[id]){let pid=known.get(ref.toLowerCase());if(!pid){pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await D('people/'+pid).set({name:ref,available:true,exempt:false,reason:''});known.set(ref.toLowerCase(),pid)}await D('assign/'+id).set({personId:pid,name:ref,at:new Date().toISOString()})}b.textContent=`${n} von ${P.games.length} gespeichert …`;await sleep(60)}
+  if($('#iRemove')?.checked)for(const g of S.games.filter(x=>x.season===season&&!ids.has(x.id))){await D('games/'+g.id).delete();if(S.assign[g.id])await D('assign/'+g.id).delete();await sleep(60)}
   const io=$('#iOpen').value,ns={...S.settings};if($('#iCur').checked)ns.season=season;if(io){ns.openAt={...(S.settings.openAt||{}),[season]:new Date(io).toISOString()}}
-  if(ns.season!==S.settings.season||io)await S.db.doc('settings/main').set(ns);$('#iOpen').value='';
+  if(ns.season!==S.settings.season||io)await D('settings/main').set(ns);$('#iOpen').value='';
   $('#iPrev').innerHTML=`<p><b>${n} Spiele für ${esc(season)} importiert.</b></p>`;P=null;$('#iFile').value='';toast('Import fertig.')
  }catch(err){fail(err);b.disabled=false;b.textContent='Erneut versuchen'}});
 
@@ -679,18 +755,22 @@ $('#iPrev').addEventListener('click',async e=>{if(e.target.id!=='iGo'||!P)return
 function backupDocs(){const d={};const put=(c,arr)=>{for(const x of arr){const {id,...v}=x;d[c+'/'+id]=v}};
  put('games',S.games);put('people',S.people);put('swaps',S.swaps);put('extra',S.extra);
  for(const [id,v] of Object.entries(S.assign))d['assign/'+id]=v;d['settings/main']=S.settings;return d}
-$('#bkDown').addEventListener('click',()=>{if(!S.db){toast('Datenbank nicht verbunden: '+(S.dbWhy||'firebase-config.js prüfen.'));return}const b=new Blob([JSON.stringify({savedAt:today(),season:S.settings.season,docs:backupDocs()},null,1)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='schiri-sicherung-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+$('#bkDown').addEventListener('click',()=>{if(!S.db){toast('Datenbank nicht verbunden: '+(S.dbWhy||'firebase-config.js prüfen.'));return}const b=new Blob([JSON.stringify({savedAt:today(),bereich:AREA,season:S.settings.season,docs:backupDocs()},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='schiri-sicherung-'+AREA+'-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
 $('#bkUp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!S.db){toast('Datenbank nicht verbunden: '+(S.dbWhy||'firebase-config.js prüfen.'));return}
  try{const j=JSON.parse(await f.text());const ok=['games','people','assign','swaps','extra','settings'];
   const docs=Object.entries(j.docs||{}).filter(([k,v])=>{const p=k.split('/');return p.length===2&&ok.includes(p[0])&&p[1]&&v&&typeof v==='object'});
   if(!docs.length){toast('Keine Daten in der Datei gefunden.');return}
-  if(!confirm(docs.length+' Einträge einspielen? Gleiche Einträge werden überschrieben.'))return;
-  for(let i=0;i<docs.length;i+=400){const b=S.db.batch();for(const [k,v] of docs.slice(i,i+400))b.set(S.db.doc(k),v);await b.commit()}
+  if(j.bereich&&j.bereich!==AREA&&!confirm('Diese Sicherung stammt aus dem Bereich '+(AREAS[j.bereich]?.name||j.bereich)+'. Trotzdem in den Bereich '+AR.name+' einspielen?'))return;
+  if(!confirm(docs.length+' Einträge in den Bereich '+AR.name+' einspielen? Gleiche Einträge werden überschrieben.'))return;
+  for(let i=0;i<docs.length;i+=400){const b=S.db.batch();for(const [k,v] of docs.slice(i,i+400))b.set(D(k),v);await b.commit()}
   toast(docs.length+' Einträge eingespielt.')}catch(err){fail(err)}});
 (()=>{
+ if(!AREA){document.body.classList.add('choose');location.hash='';route();$('#seasonLbl').textContent='Bereich wählen';
+  $('#games').innerHTML=`<div class="empty opencard"><h2 style="margin:0 0 8px">Welcher Bereich?</h2><p>Wähle einmal deine Mannschaft. Die App merkt sich die Wahl auf diesem Gerät.</p><div class="choosebox">${Object.entries(AREAS).map(([k,a])=>`<button class="pri" data-area="${k}">${a.name}</button>`).join('')}</div></div>`;
+  $('#games').addEventListener('click',e=>{const b=e.target.closest('button[data-area]');if(b)location.replace('?'+b.dataset.area)});return}
  const cfg=window.FIREBASE_CONFIG;
- const why=!window.firebase?'Die Firebase-Bibliothek konnte nicht geladen werden (Internet, Werbeblocker oder Firewall). Seite neu laden.':!cfg?'firebase-config.js wurde nicht gefunden oder enthält einen Tippfehler (z. B. fehlendes Komma oder Anführungszeichen).':Object.entries(cfg).filter(([k,v])=>/HIER/.test(String(v))).map(([k])=>k).join(', ').replace(/^(.+)$/,'In firebase-config.js steht noch HIER bei: $1.')||(!cfg.apiKey?'In firebase-config.js fehlt apiKey.':'');
+ const why=!window.firebase?'Die Firebase-Bibliothek konnte nicht geladen werden (Internet, Werbeblocker oder Firewall). Seite neu laden.':!cfg?'firebase-config.js wurde nicht gefunden oder enthält einen Tippfehler (z. B. fehlendes Komma oder Anführungszeichen).':Object.entries(cfg).filter(([k,v])=>/HIER/.test(String(v))&&!/^(damen|herren)AdminEmail$/.test(k)).map(([k])=>k).join(', ').replace(/^(.+)$/,'In firebase-config.js steht noch HIER bei: $1.')||(!cfg.apiKey?'In firebase-config.js fehlt apiKey.':'');
  if(why){S.dbWhy=why;$('#games').innerHTML='<div class="empty"><b>Datenbank nicht verbunden.</b><p>'+esc(why)+'</p></div>';$('#seasonLbl').textContent='Offline';return}
  firebase.initializeApp(cfg);
  const db=firebase.firestore();
@@ -698,19 +778,19 @@ $('#bkUp').addEventListener('change',async e=>{const f=e.target.files[0];e.targe
  let unC=null;
  firebase.auth().onAuthStateChanged(async u=>{
   if(unC){unC();unC=null}S.contacts={};
-  S.admin=!!u;S.canEdit=false;
-  if(u){try{await db.doc('private/contacts').get();S.canEdit=true;unC=db.doc('private/contacts').onSnapshot(x=>{S.contacts=x.exists?x.data():{};renderSettings()},()=>{})}catch(e){S.canEdit=false}}
+  S.admin=!!u&&mayAdmin(u.email);S.gesamt=!!u&&String(u.email||'').toLowerCase()===GESAMT;S.canEdit=false;
+  if(S.admin){try{await D('private/contacts').get();S.canEdit=true;unC=D('private/contacts').onSnapshot(x=>{S.contacts=x.exists?x.data():{};renderSettings()},()=>{})}catch(e){S.canEdit=false}}
   applyAdmin();
  });
  route();
  const timer=setTimeout(()=>{if(!S.got.games)$('#games').innerHTML='<div class="empty">Die Daten sind gerade nicht erreichbar. Bitte später noch einmal öffnen.</div>'},10000);
- const coll=(name,fn)=>db.collection(name).onSnapshot(s=>{fn(s);S.got[name]=true;if(name==='games')clearTimeout(timer);renderAll()},e=>{clearTimeout(timer);toast('Verbindung zu den Daten unterbrochen.')});
+ const coll=(name,fn)=>C(name).onSnapshot(s=>{fn(s);S.got[name]=true;if(name==='games')clearTimeout(timer);renderAll()},e=>{clearTimeout(timer);toast('Verbindung zu den Daten unterbrochen.')});
  coll('games',s=>{S.games=s.docs.map(d=>({id:d.id,...d.data()})).filter(g=>typeof g.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(g.date))});
  coll('assign',s=>{const a={};for(const d of s.docs){const x=d.data();if(x.personId)a[d.id]=x}S.assign=a});
  coll('swaps',s=>{S.swaps=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.gameId&&typeof x.at==='string')});
  coll('extra',s=>{S.extra=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.personId)});
  coll('people',s=>{S.people=s.docs.map(d=>({id:d.id,...d.data(),name:String(d.data().name||'Ohne Namen')}))});
- db.doc('settings/main').onSnapshot(s=>{if(s.exists)S.settings={season:'',responsible:'',leadDays:5,...s.data()};S.got.settings=true;renderAll()},()=>{});
+ D('settings/main').onSnapshot(s=>{if(s.exists)S.settings={season:'',responsible:'',leadDays:5,...s.data()};S.got.settings=true;renderAll()},()=>{});
 })();
 }
 </script>

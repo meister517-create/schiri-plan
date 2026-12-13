@@ -1,43 +1,72 @@
 rules_version = '2';
-// Diese Regeln in der Firebase-Konsole unter Firestore > Regeln einfügen.
-// HIER-ADMIN-EMAIL durch dieselbe E-Mail ersetzen wie in firebase-config.js (adminEmail).
+// Diese Regeln in der Firebase-Konsole unter Firestore > Regeln komplett einfügen und "Veröffentlichen".
+// Zwei Bereiche: Herren liegen wie bisher direkt in der Datenbank, Damen unter bereiche/damen/.
+// Gesamt-Admin (adminEmail aus firebase-config.js) darf beide Bereiche verwalten,
+// der Damen-Admin nur die Damen.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAdmin() {
-      return request.auth != null
-        && request.auth.token.email == 'HIER-ADMIN-EMAIL';
+    function signedIn(email) {
+      return request.auth != null && request.auth.token.email == email;
     }
-
-    // Spiele, Kader, Einstellungen, Nachträge: alle lesen, nur Admin schreibt
-    match /games/{id}    { allow read: if true; allow write: if isAdmin(); }
-    match /people/{id}   { allow read: if true; allow write: if isAdmin(); }
-    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
-    match /extra/{id}    { allow read: if true; allow write: if isAdmin(); }
-
-    // Verantwortliche mit E-Mail und Merkliste der Erinnerungen: nur Admin
-    match /private/{id}  { allow read, write: if isAdmin(); }
-
-    // Eintragungen: jeder darf sich in ein freies Spiel eintragen,
-    // ändern und löschen darf nur der Admin (Ausnahme: "Gesehen" beim Losverfahren)
-    match /assign/{id} {
-      allow read: if true;
-      allow create: if isAdmin() || (
+    function isGesamt() {
+      return signedIn('meister517@googlemail.com');
+    }
+    function isAdmin(b) {
+      return isGesamt() || (b == 'damen' && signedIn('meister517+damen@googlemail.com'));
+    }
+    function assignOk(b, gamePath) {
+      return isAdmin(b) || (
         request.resource.data.keys().hasOnly(['personId', 'name', 'at'])
         && request.resource.data.personId is string
-        && exists(/databases/$(database)/documents/games/$(id)));
-      allow update: if isAdmin()
-        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen']);
-      allow delete: if isAdmin();
+        && exists(gamePath));
     }
-
-    // Tauschanfragen: jeder stellt und zieht offene zurück, Admin entscheidet
-    match /swaps/{id} {
-      allow read: if true;
-      allow create: if isAdmin() || (
+    function swapOk(b) {
+      return isAdmin(b) || (
         request.resource.data.status == 'offen'
         && request.resource.data.keys().hasOnly(['gameId', 'fromId', 'fromName', 'toId', 'toName', 'status', 'at', 'mailed']));
-      allow update: if isAdmin();
-      allow delete: if isAdmin() || resource.data.status == 'offen';
+    }
+    function seenOnly() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen']);
+    }
+
+    // ---------- Herren (wie bisher) ----------
+    match /games/{id}    { allow read: if true; allow write: if isAdmin('herren'); }
+    match /people/{id}   { allow read: if true; allow write: if isAdmin('herren'); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin('herren'); }
+    match /extra/{id}    { allow read: if true; allow write: if isAdmin('herren'); }
+    match /private/{id}  { allow read, write: if isAdmin('herren'); }
+    match /assign/{id} {
+      allow read: if true;
+      allow create: if assignOk('herren', /databases/$(database)/documents/games/$(id));
+      allow update: if isAdmin('herren') || seenOnly();
+      allow delete: if isAdmin('herren');
+    }
+    match /swaps/{id} {
+      allow read: if true;
+      allow create: if swapOk('herren');
+      allow update: if isAdmin('herren');
+      allow delete: if isAdmin('herren') || resource.data.status == 'offen';
+    }
+
+    // ---------- Damen (und spätere Bereiche) ----------
+    match /bereiche/{b} {
+      match /games/{id}    { allow read: if true; allow write: if isAdmin(b); }
+      match /people/{id}   { allow read: if true; allow write: if isAdmin(b); }
+      match /settings/{id} { allow read: if true; allow write: if isAdmin(b); }
+      match /extra/{id}    { allow read: if true; allow write: if isAdmin(b); }
+      match /private/{id}  { allow read, write: if isAdmin(b); }
+      match /assign/{id} {
+        allow read: if true;
+        allow create: if assignOk(b, /databases/$(database)/documents/bereiche/$(b)/games/$(id));
+        allow update: if isAdmin(b) || seenOnly();
+        allow delete: if isAdmin(b);
+      }
+      match /swaps/{id} {
+        allow read: if true;
+        allow create: if swapOk(b);
+        allow update: if isAdmin(b);
+        allow delete: if isAdmin(b) || resource.data.status == 'offen';
+      }
     }
   }
 }
